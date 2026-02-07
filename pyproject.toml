@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "barlu"
+version = "0.0.1"
+authors = [
+  { name="Barlu", email="vittorio.barlucchi@gmail.com" },
+  { name="Lele", email="maggiori.samuele@gmail.com" },
+]
+description = "Barlu's Code"
+readme = "README.md"
+requires-python = ">=3.8" 
+# COULD NOT ADD ANY license BEACUSE IT CAN CAUSE BREAKS ;; (TODO: RETEST)
+# license = {text="MIT AND (Apache-2.0 OR BSD-2-Clause)"}
+# license = "MIT AND (Apache-2.0 OR BSD-2-Clause)"
+
+dependencies = [
+    "new-import-system @ git+https://github.com/Uomocosa/new-python-import-system",
+    "pytest",
+    "tyro",
+    "loguru",
+    "numpy",
+    "matplotlib",
+]
+
+[tool.setuptools]
+packages = { find = { where = ["."], include = [
+    "barlu*",
+] } }
+
+[project.scripts]
+barlu_hello_world = "barlu.barlu_hello_world:main"
+
+
+[tool.pytest.ini_options]
+python_files = "*.py"
+testpaths = ["barlu"]
+norecursedirs = [
+  "__pycache__",
+  ".pytest_cache",
+  ".git",
+  ".zed",
+  ".vscode",
+  "__HELPER_DIR__",
+]
+markers = [
+    "verbose: tests that have some kind of output",
+    "todo: test yet to implement",
+    "above10s: test that require more than 10 seconds",
+    "unreliable: test that depends on external factors, in the future it will fail",
+    "infinite: test will not finish",
+]
+addopts = "-m 'not verbose and not todo and not above10s and not unreliable and not infinite'"
